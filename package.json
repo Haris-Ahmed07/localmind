@@ -1,0 +1,33 @@
+{
+  "name": "localmind",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "description": "LocalMind, a LAN gateway for Ollama with a web dashboard",
+  "engines": {
+    "node": ">=20.12"
+  },
+  "workspaces": [
+    "server",
+    "web"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n server,web \"npm run dev -w server\" \"npm run dev -w web\"",
+    "build": "npm run build -w web && npm run build -w server",
+    "start": "node scripts/run.mjs",
+    "setup:browser": "npm exec -w server -- playwright install chromium",
+    "typecheck": "npm run typecheck -w server && npm run typecheck -w web",
+    "lint": "eslint .",
+    "test": "npm run test -w server && npm run test -w web"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "concurrently": "^10.1.0",
+    "eslint": "^10.16.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^5.1.2"
+  }
+}

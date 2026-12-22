@@ -1,0 +1,55 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.5 var(--ff-sans);
+}
+h1, h2, h3, h4 { margin: 0; }
+h2 { font-size: 20px; }
+h3 { font-size: 16px; }
+a { color: var(--accent); }
+code, pre { font-family: ui-monospace, Consolas, 'Courier New', monospace; font-size: 13px; }
+code { background: var(--panel-2); padding: 1px 5px; border-radius: 4px; }
+pre { margin: 0; white-space: pre-wrap; word-break: break-word; }
+button, input, select, textarea {
+  font: inherit;
+  color: var(--text);
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 6px 10px;
+}
+button { cursor: pointer; }
+button:hover:not(:disabled) { border-color: var(--accent); }
+button:disabled { opacity: 0.45; cursor: not-allowed; }
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+input, select, textarea { width: 100%; }
+input[type='checkbox'] { width: auto; }
+textarea { resize: vertical; }
+label { display: flex; flex-direction: column; gap: 4px; color: var(--muted); font-size: 12px; }
+.stack { display: flex; flex-direction: column; gap: 12px; }
+table { width: 100%; border-collapse: collapse; background: var(--panel); border-radius: var(--radius); }
+th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { color: var(--muted); font-weight: 600; font-size: 12px; white-space: nowrap; }
+.modal-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.6); display: flex; align-items: flex-start; justify-content: center; padding: 40px 16px; overflow-y: auto; z-index: 10; }
+.modal { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; width: 100%; max-width: 520px; display: flex; flex-direction: column; gap: 12px; }
+.modal.wide { max-width: 900px; }
+.modal-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+/* Phones and small tablets */
+@media (max-width: 800px) {
+  /* 16 px text in fields stops the zoom on Android. 44 px is the touch target size. */
+  button, select, input:not([type='checkbox']):not([type='radio']), textarea { min-height: 44px; font-size: 16px; }
+  button { min-width: 44px; }
+  main a[target='_blank'] { display: inline-block; padding: 12px 0; }
+  textarea { min-height: 88px; }
+  input[type='checkbox'], input[type='radio'] { width: 22px; height: 22px; }
+    summary { min-height: 44px; display: flex; align-items: center; }
+  .md-code pre { max-width: 100%; overflow-x: auto; }
+}
+@media (max-width: 600px) {
+  /* A dialog fills the screen. */
+  .modal-backdrop { padding: 0; align-items: stretch; }
+  .modal, .modal.wide { max-width: none; min-height: 100dvh; border-radius: 0; border: 0; }
+  .modal-head { position: sticky; top: 0; background: var(--panel); padding-bottom: 8px; }
+}

@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html><head><title>Flash attention explained | Example Blog</title><script>window.track = 1;</script></head>
+<body>
+<nav><a href="/">Home</a> <a href="/about">About us and other menu links</a></nav>
+<article>
+<h1>Flash attention explained</h1>
+<p>Flash attention is an exact attention algorithm that is fast and uses little memory. It reads and writes the GPU memory less often than the normal method, because it works in small tiles. This is why long prompts run faster with it. Read the <a href="https://example.com/paper">original paper</a> for the details of the method.</p>
+<h2>Benefits</h2>
+<ul><li>Lower memory use for long context</li><li>Faster prompt processing</li></ul>
+<p>The table below compares the two methods in a typical test on a modern graphics card with a long prompt, so the difference is easy to see for everyone.</p>
+<table><tr><th>Method</th><th>Memory</th></tr><tr><td>Normal</td><td>High</td></tr><tr><td>Flash</td><td>Low</td></tr></table>
+<p>Ollama can turn this on with the OLLAMA_FLASH_ATTENTION setting. Most users keep it on for large models and long chats because the gain is large.</p>
+</article>
+<footer>Copyright footer text that is not part of the article</footer>
+<script>alert('x')</script>
+</body></html>

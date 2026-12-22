@@ -1,0 +1,22 @@
+/* The orb of voice mode. The level of the mic scales it through --orb-level (set every frame, no re-render). */
+.orb {
+  --orb-level: 0;
+  width: min(60vw, 16rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, var(--accent-2), var(--accent) 60%, color-mix(in oklab, var(--accent) 60%, black));
+  box-shadow: 0 0 60px -10px color-mix(in oklab, var(--accent) 70%, transparent);
+  transform: scale(calc(1 + var(--orb-level)));
+  transition: filter 300ms ease, opacity 300ms ease;
+}
+.orb[data-phase='starting'] { opacity: 0.4; filter: grayscale(1); }
+.orb[data-phase='listening'] { animation: orb-breathe 3.2s ease-in-out infinite; opacity: 0.85; }
+.orb[data-phase='hearing'] { opacity: 1; filter: brightness(1.15); }
+.orb[data-phase='transcribing'], .orb[data-phase='thinking'] { animation: orb-think 1.4s ease-in-out infinite; filter: saturate(0.7); }
+.orb[data-phase='speaking'] { animation: orb-speak 0.9s ease-in-out infinite; }
+@keyframes orb-breathe { 0%, 100% { scale: 0.96; } 50% { scale: 1.02; } }
+@keyframes orb-think { 0%, 100% { scale: 0.9; opacity: 0.6; } 50% { scale: 0.97; opacity: 1; } }
+@keyframes orb-speak { 0%, 100% { scale: 0.97; } 25% { scale: 1.06; } 60% { scale: 1.01; } 80% { scale: 1.08; } }
+@media (prefers-reduced-motion: reduce) {
+  .orb { animation: none !important; }
+}
